@@ -8,16 +8,10 @@ export default function Hero() {
       className="hero-dots relative overflow-hidden border-b border-white/15 bg-black text-white"
     >
       <div className="mx-auto max-w-[1440px] px-4 py-14 sm:px-8 sm:py-20 lg:px-14 lg:py-24">
-        <div
-          className="hero-rise mb-8 flex flex-wrap items-center justify-between gap-4"
-          style={{ animationDelay: '0ms' }}
-        >
+        <div className="hero-rise mb-8" style={{ animationDelay: '0ms' }}>
           <p className="font-mono text-xs uppercase tracking-[0.18em] text-zinc-300">
             {PROFILE.role}
           </p>
-          <span className="inline-flex items-center rounded-xl border border-[#ffed9d] bg-amberbadge px-3.5 py-1.5 font-mono text-[11px] font-bold tracking-wide text-[#181203]">
-            {PROFILE.availability}
-          </span>
         </div>
 
         <div className="grid gap-8 lg:grid-cols-[1.35fr_0.65fr] lg:items-center">
@@ -98,15 +92,15 @@ export default function Hero() {
           </div>
 
           <div
-            className="hero-rise flex flex-col items-center justify-center rounded-2xl border border-dashed border-white/25 bg-white/5 p-6 text-center"
+            className="hero-rise flex items-center justify-center"
             style={{ animationDelay: '220ms' }}
           >
-            <div className="flex h-20 w-20 items-center justify-center rounded-full border border-white/30 bg-black font-mono text-xl font-bold text-skyaccent">
-              {PROFILE.shortMark}
-            </div>
-            <p className="mt-3 font-mono text-[11px] text-zinc-400">
-              [PLACEHOLDER: optional headshot image]
-            </p>
+            <img
+              src={PROFILE.profileImageUrl}
+              alt={PROFILE.profileImageAlt}
+              fetchPriority="high"
+              className="aspect-square w-52 rounded-full border border-white/30 object-cover object-center shadow-[0_0_0_8px_rgba(255,255,255,0.04)] sm:w-64 lg:w-80"
+            />
           </div>
         </div>
       </div>

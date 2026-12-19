@@ -47,10 +47,6 @@ export default function ProjectsShowcase() {
                   </div>
                 </div>
 
-                <div className="mt-4 flex h-28 items-center justify-center rounded-lg border border-dashed border-line/30 bg-subtle px-4 text-center font-mono text-[11px] text-muted">
-                  {project.visualSlot}
-                </div>
-
                 <div className="mt-4">
                   <p className="font-mono text-[11px] font-bold uppercase tracking-wider text-skyaccent">
                     What I built
@@ -206,6 +202,22 @@ export default function ProjectsShowcase() {
                 </div>
               ))}
             </div>
+
+            <figure className="mt-6 overflow-hidden rounded-xl border border-black bg-[#fffdf7] p-2 text-black shadow-[4px_4px_0_0_#000] sm:p-4">
+              <div className="mb-3 flex flex-wrap items-center justify-between gap-2 border-b border-dashed border-black/20 pb-2.5">
+                <span className="font-mono text-xs font-bold uppercase tracking-wider text-[#0F5C48]">
+                  Architecture Diagram — {activeProject.title}
+                </span>
+              </div>
+              <img
+                src={activeProject.diagramUrl}
+                alt={activeProject.diagramAlt}
+                className="h-auto w-full max-w-full rounded-lg object-contain"
+              />
+              <figcaption className="mt-3 font-mono text-xs leading-relaxed text-zinc-700">
+                {activeProject.diagramCaption}
+              </figcaption>
+            </figure>
 
             <div className="mt-6 grid gap-4 md:grid-cols-3">
               <div className="rounded-xl border border-white/20 bg-black/30 p-4">

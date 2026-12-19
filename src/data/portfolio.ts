@@ -18,7 +18,9 @@ export interface ProjectItem {
   how: string[];
   whyItMatters: string;
   stack: string[];
-  visualSlot: string;
+  diagramUrl: string;
+  diagramAlt: string;
+  diagramCaption: string;
   links: ProjectLink[];
   caseStudy: {
     problem: string;
@@ -49,6 +51,8 @@ export const PROFILE = {
   leetcodeUrl: 'https://leetcode.com/Plasma-123',
   liveProjectUrl: 'https://omnisearch.ojashwa.me/',
   resumePath: '/resume.pdf',
+  profileImageUrl: '/images/profile-photo.jpeg',
+  profileImageAlt: 'Portrait of Ojashwa Tripathi, final-year B.Tech Computer Science student',
 } as const;
 
 export const NAV_ITEMS = [
@@ -64,8 +68,6 @@ export const PROOF_STRIP = [
   '450+ DSA problems',
   'LeetCode peak 1651',
   '3 shipped projects',
-  '39 automated tests',
-  '14 REST/SSE endpoints',
 ] as const;
 
 export const PROJECTS: ProjectItem[] = [
@@ -92,7 +94,11 @@ export const PROJECTS: ProjectItem[] = [
       'Apache Tika',
       'Groq Whisper',
     ],
-    visualSlot: '[PLACEHOLDER: add image - OmniSearch screenshot or demo GIF]',
+    diagramUrl: '/images/omnisearch-architecture.svg',
+    diagramAlt:
+      'OmniSearch architecture diagram showing Browser UI, OmnisearchController, MultimodalAttachmentService, Groq transcription, SearchQueryPlanner, OmnisearchOrchestrator, Tavily, and ResponseGenerationAgent',
+    diagramCaption:
+      'OmniSearch reactive pipeline: multimodal ingestion, bounded parsing, concurrent Tavily search, and Gemini SSE response generation.',
     links: [
       { label: 'Live', href: 'https://omnisearch.ojashwa.me/' },
       { label: 'GitHub', href: 'https://github.com/Ojashwa-droid/OmniSearch' },
@@ -103,7 +109,7 @@ export const PROJECTS: ProjectItem[] = [
     ],
     caseStudy: {
       problem:
-        'Multimodal queries combine slow file parsing with live web search, which can block reactive threads or overflow model context.',
+        'A question may start with an image, PDF, or voice note, but researching it often means switching between tools. Large files and oversized context can also slow the answer or strain server resources.',
       architecture: [
         {
           step: '01',
@@ -162,13 +168,17 @@ export const PROJECTS: ProjectItem[] = [
       'Cognee',
       'Docker',
     ],
-    visualSlot: '[PLACEHOLDER: add image - CampusCode architecture diagram]',
+    diagramUrl: '/images/campuscode-architecture.svg',
+    diagramAlt:
+      'CampusCode architecture diagram showing the asynchronous repository audit pipeline with Spring Boot API, Cognee knowledge graph, Gemini evaluation, and PostgreSQL storage',
+    diagramCaption:
+      'CampusCode asynchronous audit pipeline and evidence-backed Q&A flow across Spring Boot, Cognee, Gemini, and PostgreSQL.',
     links: [
       { label: 'GitHub', href: 'https://github.com/Ojashwa-droid/campus-code-backend' },
     ],
     caseStudy: {
       problem:
-        'Large repositories cause context overflow, duplicate indexing, and unverified answers when citations are not checked against stored records.',
+        'Repository audits are hard to trust when findings cannot be traced back to relevant code. Large repositories also risk duplicated indexing and context overflow during analysis.',
       architecture: [
         {
           step: '01',
@@ -219,13 +229,17 @@ export const PROJECTS: ProjectItem[] = [
     whyItMatters:
       'Keeps sensitive documents local, masks PII before inference, and catches unsupported answers before returning them to the user.',
     stack: ['Java', 'Spring AI', 'Docker', 'Ollama', 'Qdrant', 'Llama 3.2'],
-    visualSlot: '[PLACEHOLDER: add image - Agentic RAG architecture diagram]',
+    diagramUrl: '/images/agentic-rag-architecture.svg',
+    diagramAlt:
+      'Agentic RAG Engine architecture diagram showing document ingestion, Qdrant vector index, pre-retrieval stages, PII masking, local Ollama Llama 3.2 generation, and iterative evaluator verification',
+    diagramCaption:
+      'Agentic RAG Engine: document ingestion into Qdrant, pre-retrieval conditioning, PII filtering, and iterative local evaluation.',
     links: [
       { label: 'GitHub', href: 'https://github.com/Ojashwa-droid/Agentic-RAG-System' },
     ],
     caseStudy: {
       problem:
-        'Single-pass local RAG pipelines often hallucinate on small models, miss cross-language queries, and risk exposing PII.',
+        'Local document Q&A can miss relevant evidence when a question and its source use different wording or languages. Sensitive text also needs protection before it reaches the model.',
       architecture: [
         {
           step: '01',
