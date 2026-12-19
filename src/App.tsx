@@ -1,0 +1,51 @@
+import { useEffect, useState } from 'react';
+import AboutSection from './components/AboutSection';
+import CompetitiveProgramming from './components/CompetitiveProgramming';
+import ContactAndFooter from './components/ContactAndFooter';
+import EducationSection from './components/EducationSection';
+import Header from './components/Header';
+import Hero from './components/Hero';
+import ProjectsShowcase from './components/ProjectsShowcase';
+import ProofStrip from './components/ProofStrip';
+import TechStack from './components/TechStack';
+import WritingSection from './components/WritingSection';
+
+function App() {
+  const [isDark, setIsDark] = useState<boolean>(() => {
+    if (typeof window === 'undefined') return false;
+    const saved = window.localStorage.getItem('portfolio-theme');
+    if (saved === 'dark') return true;
+    if (saved === 'light') return false;
+    return false;
+  });
+
+  useEffect(() => {
+    const root = document.documentElement;
+    if (isDark) {
+      root.classList.add('dark');
+      window.localStorage.setItem('portfolio-theme', 'dark');
+    } else {
+      root.classList.remove('dark');
+      window.localStorage.setItem('portfolio-theme', 'light');
+    }
+  }, [isDark]);
+
+  return (
+    <div className="page-transition min-h-screen bg-canvas text-body selection:bg-skyaccent selection:text-white">
+      <Header isDark={isDark} onToggleTheme={() => setIsDark((prev) => !prev)} />
+      <main>
+        <Hero />
+        <ProofStrip />
+        <ProjectsShowcase />
+        <TechStack />
+        <CompetitiveProgramming />
+        <WritingSection />
+        <AboutSection />
+        <EducationSection />
+      </main>
+      <ContactAndFooter />
+    </div>
+  );
+}
+
+export default App;
