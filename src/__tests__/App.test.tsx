@@ -33,6 +33,14 @@ describe('Portfolio App', () => {
       'https://medium.com/@ojashwatiwari2038/building-omnisearch-a-multimodal-research-engine-on-spring-boot-and-webflux-3a50bc52e2fa'
     );
 
+    // Verified profile photo & architecture diagrams
+    expect(
+      screen.getByAltText(/Portrait of Ojashwa Tripathi/i)
+    ).toHaveAttribute('src', '/images/profile-photo.jpeg');
+    expect(
+      screen.getByRole('link', { name: /Open full diagram/i })
+    ).toHaveAttribute('href', '/images/omnisearch-architecture.svg');
+
     // Proof strip items
     expect(screen.getByText('9.24 CGPA')).toBeInTheDocument();
     expect(screen.getByText('450+ DSA problems')).toBeInTheDocument();
