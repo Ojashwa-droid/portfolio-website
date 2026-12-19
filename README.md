@@ -42,8 +42,6 @@ A document question-answering project using a multi-step retrieval and evaluatio
 - **AI applications:** Spring AI, retrieval-augmented generation, AI agents, Gemini, Ollama
 - **Tools:** Docker, Linux, Maven, Postman
 
-> Review this list against the current resume before publishing. Keep only skills that are still accurate and that you can discuss in an interview.
-
 ## Education
 
 **B.Tech, Computer Science and Engineering**  
