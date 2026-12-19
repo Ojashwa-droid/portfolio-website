@@ -1,0 +1,261 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg: #ffffff;
+  --bg-subtle: #fafafa;
+  --surface: #ffffff;
+  --text-h: #000000;
+  --text: #3f3f46;
+  --muted: #6b6b6b;
+  --border: #000000;
+  --border-soft: rgba(0, 0, 0, 0.14);
+  --shadow-offset: #000000;
+}
+
+html.dark {
+  --bg: #090909;
+  --bg-subtle: #111111;
+  --surface: #111111;
+  --text-h: #ffffff;
+  --text: #d4d4d8;
+  --muted: #8c8c8c;
+  --border: #ffffff;
+  --border-soft: rgba(255, 255, 255, 0.16);
+  --shadow-offset: #27272a;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: var(--bg);
+    color: var(--text);
+    font-family: 'JetBrains Mono', ui-monospace, Consolas, monospace;
+    -webkit-font-smoothing: antialiased;
+    transition:
+      background-color 0.2s ease,
+      color 0.2s ease;
+  }
+
+  :where(a, button, [role='button'], summary) {
+    transition:
+      color 0.15s cubic-bezier(0.4, 0, 0.2, 1),
+      background-color 0.15s cubic-bezier(0.4, 0, 0.2, 1),
+      border-color 0.15s cubic-bezier(0.4, 0, 0.2, 1),
+      box-shadow 0.15s cubic-bezier(0.4, 0, 0.2, 1),
+      opacity 0.15s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  *:focus-visible {
+    outline: 2px solid #439bce;
+    outline-offset: 2px;
+  }
+}
+
+.hero-dots {
+  background-image: radial-gradient(rgba(255, 255, 255, 0.16) 1px, transparent 1px);
+  background-size: 22px 22px;
+}
+
+.blueprint-grid {
+  background-color: #0f5c48;
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.08) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.08) 1px, transparent 1px),
+    linear-gradient(to right, rgba(255, 255, 255, 0.18) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.18) 1px, transparent 1px);
+  background-size:
+    16px 16px,
+    16px 16px,
+    80px 80px,
+    80px 80px;
+}
+
+.brutalist-box {
+  border: 1px solid var(--border);
+  box-shadow: 4px 4px 0 0 var(--shadow-offset);
+}
+
+.brutalist-interactive {
+  transition:
+    transform 150ms cubic-bezier(0.4, 0, 0.2, 1),
+    box-shadow 150ms cubic-bezier(0.4, 0, 0.2, 1),
+    border-color 150ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+@media (hover: hover) {
+  .brutalist-interactive:hover {
+    transform: translate(-1px, -1px);
+    box-shadow: 5px 5px 0 0 var(--shadow-offset);
+  }
+}
+
+.brutalist-interactive:focus-within {
+  transform: translate(-1px, -1px);
+  box-shadow: 5px 5px 0 0 var(--shadow-offset);
+}
+
+/* Reference motion patterns from thegategrind.online */
+@keyframes page-fade {
+  from {
+    opacity: 0.55;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.page-transition {
+  animation: page-fade 0.24s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+
+@keyframes hero-rise {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.hero-rise {
+  animation: hero-rise 0.7s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+@keyframes stage-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.case-stage-in {
+  animation: stage-in 0.32s ease-out both;
+}
+
+@keyframes menu-in {
+  from {
+    opacity: 0;
+    transform: translateX(-12px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.menu-in {
+  animation: menu-in 0.22s ease-out both;
+}
+
+/* Scroll-triggered reveal (.reveal -> .reveal-in) */
+.reveal {
+  opacity: 0;
+  transform: translateY(28px);
+  transition:
+    opacity 0.65s ease-out,
+    transform 0.65s cubic-bezier(0.22, 0.8, 0.3, 1);
+}
+
+.reveal.reveal-in {
+  opacity: 1;
+  transform: none;
+}
+
+/* Spring-scale buttons + touch tap feedback */
+.btn-spring {
+  transition:
+    transform 260ms cubic-bezier(0.2, 0.8, 0.25, 1.25),
+    background-color 150ms cubic-bezier(0.4, 0, 0.2, 1),
+    color 150ms cubic-bezier(0.4, 0, 0.2, 1),
+    border-color 150ms cubic-bezier(0.4, 0, 0.2, 1),
+    opacity 150ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+@media (hover: hover) {
+  .btn-spring:hover {
+    transform: scale(1.025);
+  }
+}
+
+.btn-spring:focus-visible {
+  transform: scale(1.025);
+}
+
+.btn-spring:active {
+  transform: scale(1.035, 0.97);
+}
+
+.link-arrow-icon {
+  transition: transform 120ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+@media (hover: hover) {
+  .group:hover .link-arrow-icon {
+    transform: translate(2px, -2px);
+  }
+}
+
+.group:focus-visible .link-arrow-icon {
+  transform: translate(2px, -2px);
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  body,
+  :where(a, button, [role='button'], summary),
+  .brutalist-interactive,
+  .btn-spring,
+  .link-arrow-icon {
+    transition: none;
+  }
+
+  .page-transition,
+  .hero-rise,
+  .case-stage-in,
+  .menu-in {
+    opacity: 1;
+    animation: none;
+    transform: none;
+  }
+
+  .reveal,
+  .reveal.reveal-in {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+
+  .brutalist-interactive:hover,
+  .brutalist-interactive:focus-within,
+  .btn-spring:hover,
+  .btn-spring:focus-visible,
+  .btn-spring:active,
+  .group:hover .link-arrow-icon,
+  .group:focus-visible .link-arrow-icon {
+    transform: none;
+  }
+}
