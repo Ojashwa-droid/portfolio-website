@@ -75,51 +75,6 @@ html.dark {
     80px 80px;
 }
 
-/* Let the viewport-wide snow layer show through section backgrounds in both themes. */
-.page-transition main > section {
-  background-color: rgba(255, 255, 255, 0.86);
-}
-
-.page-transition main > section.bg-subtle {
-  background-color: rgba(250, 250, 250, 0.86);
-}
-
-.page-transition main > section#top {
-  background-color: rgba(0, 0, 0, 0.86);
-}
-
-#competitive-programming {
-  background-color: rgba(20, 20, 22, 0.86);
-}
-
-.page-transition footer {
-  background-color: rgba(255, 255, 255, 0.86);
-}
-
-html.dark .page-transition main > section {
-  background-color: rgba(9, 9, 9, 0.84);
-}
-
-html.dark .page-transition main > section.bg-subtle {
-  background-color: rgba(17, 17, 17, 0.84);
-}
-
-html.dark .page-transition main > section#top {
-  background-color: rgba(0, 0, 0, 0.84);
-}
-
-html.dark #competitive-programming {
-  background-color: rgba(20, 20, 22, 0.84);
-}
-
-html.dark .blueprint-grid {
-  background-color: rgba(15, 92, 72, 0.88);
-}
-
-html.dark .page-transition footer {
-  background-color: rgba(9, 9, 9, 0.84);
-}
-
 .brutalist-box {
   border: 1px solid var(--border);
   box-shadow: 4px 4px 0 0 var(--shadow-offset);
@@ -188,21 +143,6 @@ html.dark .page-transition footer {
 
 .case-stage-in {
   animation: stage-in 0.32s ease-out both;
-}
-
-@keyframes menu-in {
-  from {
-    opacity: 0;
-    transform: translateX(-12px);
-  }
-  to {
-    opacity: 1;
-    transform: none;
-  }
-}
-
-.menu-in {
-  animation: menu-in 0.22s ease-out both;
 }
 
 /* Scroll-triggered reveal (.reveal -> .reveal-in) */
@@ -280,8 +220,7 @@ html.dark .page-transition footer {
 
   .page-transition,
   .hero-rise,
-  .case-stage-in,
-  .menu-in {
+  .case-stage-in {
     opacity: 1;
     animation: none;
     transform: none;

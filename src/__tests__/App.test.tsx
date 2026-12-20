@@ -75,15 +75,15 @@ describe('Portfolio App', () => {
     ).toBeInTheDocument();
   });
 
-  it('opens and closes the mobile navigation drawer', () => {
+  it('renders resume links with Ojashwa_Tripathi_Resume.pdf and quick section navigation', () => {
     render(<App />);
-    const openBtn = screen.getByRole('button', { name: /open navigation menu/i });
-    fireEvent.click(openBtn);
-    expect(screen.getByRole('dialog', { name: /site navigation/i })).toBeInTheDocument();
-
-    const closeBtn = screen.getByRole('button', { name: /close navigation menu/i });
-    fireEvent.click(closeBtn);
-    expect(screen.queryByRole('dialog', { name: /site navigation/i })).not.toBeInTheDocument();
+    const resumeLinks = screen.getAllByRole('link', { name: /resume/i });
+    expect(resumeLinks.length).toBeGreaterThanOrEqual(3);
+    for (const link of resumeLinks) {
+      expect(link).toHaveAttribute('href', '/Ojashwa_Tripathi_Resume.pdf');
+      expect(link).toHaveAttribute('download', 'Ojashwa_Tripathi_Resume.pdf');
+    }
+    expect(screen.getByRole('navigation', { name: /quick section navigation/i })).toBeInTheDocument();
   });
 
   it('has no detectable axe accessibility violations', async () => {

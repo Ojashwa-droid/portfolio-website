@@ -30,64 +30,67 @@ export default function Hero() {
               {PROFILE.valueStatement}
             </p>
 
-            <div
-              className="hero-rise mt-8 flex flex-col items-stretch gap-3 sm:flex-row sm:items-center"
-              style={{ animationDelay: '300ms' }}
-            >
-              <a
-                href={PROFILE.liveProjectUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="btn-spring group inline-flex items-center justify-center gap-2 rounded-full bg-white px-6 py-3 font-sans text-sm font-semibold text-black hover:bg-zinc-100"
+            <div className="mt-8 flex w-full flex-col items-stretch sm:inline-flex sm:w-auto sm:items-center">
+              <div
+                className="hero-rise flex flex-col items-stretch gap-3 sm:flex-row sm:items-center"
+                style={{ animationDelay: '300ms' }}
               >
-                <span>View live project</span>
-                <ArrowUpRight className="link-arrow-icon h-4 w-4" aria-hidden="true" />
-              </a>
-              <a
-                href={PROFILE.resumePath}
-                download
-                title="Downloads /resume.pdf (add public/resume.pdf before deploying)"
-                className="btn-spring inline-flex items-center justify-center gap-2 rounded-full border border-white/30 bg-white/10 px-6 py-3 font-sans text-sm font-semibold text-white hover:bg-white/15"
-              >
-                <FileDown className="h-4 w-4" aria-hidden="true" />
-                <span>Download resume</span>
-              </a>
-            </div>
+                <a
+                  href={PROFILE.liveProjectUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="btn-spring group inline-flex items-center justify-center gap-2 rounded-full bg-white px-6 py-3 font-sans text-sm font-semibold text-black hover:bg-zinc-100"
+                >
+                  <span>View live project</span>
+                  <ArrowUpRight className="link-arrow-icon h-4 w-4" aria-hidden="true" />
+                </a>
+                <a
+                  href={PROFILE.resumePath}
+                  download="Ojashwa_Tripathi_Resume.pdf"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="btn-spring inline-flex items-center justify-center gap-2 rounded-full border border-white/30 bg-white/10 px-6 py-3 font-sans text-sm font-semibold text-white hover:bg-white/15"
+                >
+                  <FileDown className="h-4 w-4" aria-hidden="true" />
+                  <span>Download resume</span>
+                </a>
+              </div>
 
-            <div
-              className="hero-rise mt-6 flex flex-wrap items-center gap-x-5 gap-y-2 font-mono text-xs text-zinc-300"
-              style={{ animationDelay: '380ms' }}
-            >
-              <a
-                href={PROFILE.githubUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="underline decoration-white/30 underline-offset-4 hover:text-white"
+              <div
+                className="hero-rise mt-6 flex w-full flex-wrap items-center justify-center gap-x-5 gap-y-2 font-mono text-xs text-zinc-300"
+                style={{ animationDelay: '380ms' }}
               >
-                GitHub
-              </a>
-              <a
-                href={PROFILE.linkedinUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="underline decoration-white/30 underline-offset-4 hover:text-white"
-              >
-                LinkedIn
-              </a>
-              <a
-                href={PROFILE.leetcodeUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="underline decoration-white/30 underline-offset-4 hover:text-white"
-              >
-                LeetCode
-              </a>
-              <a
-                href={`mailto:${PROFILE.email}`}
-                className="underline decoration-white/30 underline-offset-4 hover:text-white"
-              >
-                Email
-              </a>
+                <a
+                  href={PROFILE.githubUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="underline decoration-white/30 underline-offset-4 hover:text-white"
+                >
+                  GitHub
+                </a>
+                <a
+                  href={PROFILE.linkedinUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="underline decoration-white/30 underline-offset-4 hover:text-white"
+                >
+                  LinkedIn
+                </a>
+                <a
+                  href={PROFILE.leetcodeUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="underline decoration-white/30 underline-offset-4 hover:text-white"
+                >
+                  LeetCode
+                </a>
+                <a
+                  href={`mailto:${PROFILE.email}`}
+                  className="underline decoration-white/30 underline-offset-4 hover:text-white"
+                >
+                  Email
+                </a>
+              </div>
             </div>
           </div>
 

@@ -63,7 +63,7 @@ export const PROFILE = {
   linkedinUrl: 'https://linkedin.com/in/ojashwa-tripathi',
   leetcodeUrl: 'https://leetcode.com/Plasma-123',
   liveProjectUrl: 'https://omnisearch.ojashwa.me/',
-  resumePath: '/resume.pdf',
+  resumePath: '/Ojashwa_Tripathi_Resume.pdf',
   profileImageUrl: '/images/profile-photo.jpeg',
   profileImageAlt: 'Portrait of Ojashwa Tripathi, final-year B.Tech Computer Science student',
 } as const;

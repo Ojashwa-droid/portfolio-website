@@ -92,8 +92,9 @@ export default function ContactAndFooter() {
 
                 <a
                   href={PROFILE.resumePath}
-                  download
-                  title="Downloads /resume.pdf (add public/resume.pdf before deploying)"
+                  download="Ojashwa_Tripathi_Resume.pdf"
+                  target="_blank"
+                  rel="noopener noreferrer"
                   className="btn-spring inline-flex items-center gap-2 rounded-full border border-line bg-ink px-5 py-2.5 font-mono text-xs font-semibold text-canvas hover:opacity-90"
                 >
                   <FileDown className="h-3.5 w-3.5" aria-hidden="true" />
