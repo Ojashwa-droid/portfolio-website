@@ -22,8 +22,8 @@ export default function AboutSection() {
             </p>
           </div>
 
-          <div className="flex justify-start md:justify-end">
-            <figure className="brutalist-box w-44 overflow-hidden rounded-full bg-black p-1.5 sm:w-52 md:w-60">
+          <div className="flex justify-center md:justify-end">
+            <figure className="brutalist-box mx-auto w-44 max-w-full overflow-hidden rounded-full bg-black p-1.5 sm:w-52 md:mx-0 md:w-60">
               <img
                 src={PROFILE.profileImageUrl}
                 alt={PROFILE.profileImageAlt}

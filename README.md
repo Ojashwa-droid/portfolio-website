@@ -4,7 +4,7 @@ A personal portfolio showcasing my work in Java backend development and applied 
 
 Get to know me more at: 
 
-> **Live site:** Add the deployed portfolio URL here.
+> **Live site:** https://portfolio.ojashwa.me
 
 ## About
 
@@ -18,6 +18,7 @@ A Spring Boot and WebFlux application for asking questions about images, documen
 
 - [Live application](https://omnisearch.ojashwa.me/)
 - [Source code](https://github.com/Ojashwa-droid/OmniSearch)
+- [Architecture diagram](public\images\omnisearch-architecture.svg) 
 - [Technical write-up](https://medium.com/@ojashwatiwari2038/building-omnisearch-a-multimodal-research-engine-on-spring-boot-and-webflux-3a50bc52e2fa)
 
 ### CampusCode: Repository Auditing and Q&A
@@ -25,14 +26,15 @@ A Spring Boot and WebFlux application for asking questions about images, documen
 A Java backend project for repository analysis and evidence-backed questions. Its audit workflow uses an asynchronous pipeline, while its REST and SSE endpoints validate evidence references against stored metadata.
 
 - [Source code](https://github.com/Ojashwa-droid/campus-code-backend)
-- [Architecture diagram](./docs/diagrams/campuscode-architecture.png) <!-- Update this path after adding the exported diagram. -->
+- [Architecture diagram](public\images\campuscode-architecture.svg) 
+- [Technical write-up](https://medium.com/@ojashwatiwari2038/from-github-url-to-evidence-backed-report-building-campuscode-on-spring-boot-33ccbd98d18b)
 
 ### Agentic RAG Engine: Local Document Q&A
 
 A document question-answering project using a multi-step retrieval and evaluation workflow. It combines query preparation, Qdrant retrieval, and local model inference, with PII masking before inference.
 
 - [Source code](https://github.com/Ojashwa-droid/Agentic-RAG-System)
-- [Architecture diagram](./docs/diagrams/agentic-rag-architecture.png) <!-- Update this path after adding the exported diagram. -->
+- [Architecture diagram](\public\images\agentic-rag-architecture.svg) 
 
 ## Skills
 

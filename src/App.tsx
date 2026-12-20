@@ -7,7 +7,6 @@ import Header from './components/Header';
 import Hero from './components/Hero';
 import ProjectsShowcase from './components/ProjectsShowcase';
 import ProofStrip from './components/ProofStrip';
-import SnowEffect from './components/SnowEffect';
 import TechStack from './components/TechStack';
 import WritingSection from './components/WritingSection';
 
@@ -39,22 +38,19 @@ function App() {
   }, [isDark]);
 
   return (
-    <div className="page-transition relative isolate min-h-screen bg-canvas text-body selection:bg-skyaccent selection:text-white">
-      <SnowEffect />
-      <div className="relative z-10">
-        <Header isDark={isDark} onToggleTheme={() => setIsDark((prev) => !prev)} />
-        <main>
-          <Hero />
-          <ProofStrip />
-          <ProjectsShowcase />
-          <TechStack />
-          <CompetitiveProgramming />
-          <WritingSection />
-          <AboutSection />
-          <EducationSection />
-        </main>
-        <ContactAndFooter />
-      </div>
+    <div className="page-transition min-h-screen bg-canvas text-body selection:bg-skyaccent selection:text-white">
+      <Header isDark={isDark} onToggleTheme={() => setIsDark((prev) => !prev)} />
+      <main>
+        <Hero />
+        <ProofStrip />
+        <ProjectsShowcase />
+        <TechStack />
+        <CompetitiveProgramming />
+        <WritingSection />
+        <AboutSection />
+        <EducationSection />
+      </main>
+      <ContactAndFooter />
     </div>
   );
 }
