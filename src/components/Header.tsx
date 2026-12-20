@@ -79,11 +79,12 @@ export default function Header({ isDark, onToggleTheme }: HeaderProps) {
             <a
               href={PROFILE.resumePath}
               download
+              aria-label="Download resume"
               title="Downloads /resume.pdf (add public/resume.pdf before deploying)"
               className="btn-spring inline-flex h-9 items-center gap-1.5 rounded-full border border-line bg-ink px-3.5 font-mono text-xs font-semibold text-canvas hover:opacity-90"
             >
               <FileDown className="h-3.5 w-3.5" aria-hidden="true" />
-              <span>Resume</span>
+              <span className="hidden sm:inline">Resume</span>
             </a>
           </div>
         </div>

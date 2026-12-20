@@ -7,15 +7,20 @@ import Header from './components/Header';
 import Hero from './components/Hero';
 import ProjectsShowcase from './components/ProjectsShowcase';
 import ProofStrip from './components/ProofStrip';
+import SnowEffect from './components/SnowEffect';
 import TechStack from './components/TechStack';
 import WritingSection from './components/WritingSection';
 
 function App() {
   const [isDark, setIsDark] = useState<boolean>(() => {
     if (typeof window === 'undefined') return false;
-    const saved = window.localStorage.getItem('portfolio-theme');
-    if (saved === 'dark') return true;
-    if (saved === 'light') return false;
+    try {
+      const saved = window.localStorage.getItem('portfolio-theme');
+      if (saved === 'dark') return true;
+      if (saved === 'light') return false;
+    } catch {
+      // Ignore storage errors in private mode.
+    }
     return false;
   });
 
@@ -23,27 +28,33 @@ function App() {
     const root = document.documentElement;
     if (isDark) {
       root.classList.add('dark');
-      window.localStorage.setItem('portfolio-theme', 'dark');
     } else {
       root.classList.remove('dark');
-      window.localStorage.setItem('portfolio-theme', 'light');
+    }
+    try {
+      window.localStorage.setItem('portfolio-theme', isDark ? 'dark' : 'light');
+    } catch {
+      // Ignore storage errors in private mode.
     }
   }, [isDark]);
 
   return (
-    <div className="page-transition min-h-screen bg-canvas text-body selection:bg-skyaccent selection:text-white">
-      <Header isDark={isDark} onToggleTheme={() => setIsDark((prev) => !prev)} />
-      <main>
-        <Hero />
-        <ProofStrip />
-        <ProjectsShowcase />
-        <TechStack />
-        <CompetitiveProgramming />
-        <WritingSection />
-        <AboutSection />
-        <EducationSection />
-      </main>
-      <ContactAndFooter />
+    <div className="page-transition relative isolate min-h-screen bg-canvas text-body selection:bg-skyaccent selection:text-white">
+      <SnowEffect />
+      <div className="relative z-10">
+        <Header isDark={isDark} onToggleTheme={() => setIsDark((prev) => !prev)} />
+        <main>
+          <Hero />
+          <ProofStrip />
+          <ProjectsShowcase />
+          <TechStack />
+          <CompetitiveProgramming />
+          <WritingSection />
+          <AboutSection />
+          <EducationSection />
+        </main>
+        <ContactAndFooter />
+      </div>
     </div>
   );
 }

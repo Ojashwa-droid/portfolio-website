@@ -32,6 +32,9 @@ describe('Portfolio App', () => {
     expect(links).toContain(
       'https://medium.com/@ojashwatiwari2038/building-omnisearch-a-multimodal-research-engine-on-spring-boot-and-webflux-3a50bc52e2fa'
     );
+    expect(links).toContain(
+      'https://medium.com/@ojashwatiwari2038/from-github-url-to-evidence-backed-report-building-campuscode-on-spring-boot-33ccbd98d18b'
+    );
 
     // Verified profile photo & architecture diagrams
     expect(
