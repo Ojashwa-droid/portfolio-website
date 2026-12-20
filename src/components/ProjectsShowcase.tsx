@@ -124,7 +124,7 @@ export default function ProjectsShowcase() {
 
         <div
           id="case-study"
-          className="blueprint-grid mt-14 rounded-2xl border border-black p-5 text-white shadow-lg sm:p-8 lg:p-10"
+          className="blueprint-grid relative isolate mt-14 overflow-hidden rounded-2xl border border-black p-5 text-white shadow-lg sm:p-8 lg:p-10"
         >
           <div className="mb-4 flex items-center justify-between font-mono text-[10px] tracking-[0.25em] text-white/60">
             <span>0 ··· 5 ··· 10 ··· 15 ··· 20 ··· 25</span>

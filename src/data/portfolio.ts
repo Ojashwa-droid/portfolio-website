@@ -37,6 +37,19 @@ export interface StackCategory {
   items: string[];
 }
 
+export interface WritingPost {
+  id: string;
+  platform: string;
+  title: string;
+  description: string;
+  articleUrl: string;
+  date: string;
+  readTime: string;
+  tags: string[];
+  coverImage: string;
+  coverAlt: string;
+}
+
 export const PROFILE = {
   name: 'Ojashwa Tripathi',
   shortMark: 'OT',
@@ -175,6 +188,10 @@ export const PROJECTS: ProjectItem[] = [
       'CampusCode asynchronous audit pipeline and evidence-backed Q&A flow across Spring Boot, Cognee, Gemini, and PostgreSQL.',
     links: [
       { label: 'GitHub', href: 'https://github.com/Ojashwa-droid/campus-code-backend' },
+      {
+        label: 'Read the write-up',
+        href: 'https://medium.com/@ojashwatiwari2038/from-github-url-to-evidence-backed-report-building-campuscode-on-spring-boot-33ccbd98d18b',
+      },
     ],
     caseStudy: {
       problem:
@@ -335,14 +352,38 @@ export const COMPETITIVE_PROGRAMMING = {
   profileUrl: 'https://leetcode.com/Plasma-123',
 } as const;
 
-export const WRITING = {
-  platform: 'Medium',
-  title: 'Building OmniSearch: Architecture, Resource Limits, and Production-Readiness Plan',
-  description:
-    'A technical write-up covering OmniSearch’s reactive WebFlux pipeline, upload and thread bounds, and production-readiness plan.',
-  articleUrl:
-    'https://medium.com/@ojashwatiwari2038/building-omnisearch-a-multimodal-research-engine-on-spring-boot-and-webflux-3a50bc52e2fa',
-} as const;
+export const WRITING_POSTS: WritingPost[] = [
+  {
+    id: 'campuscode-medium',
+    platform: 'Medium',
+    title: 'From GitHub URL to Evidence-Backed Report: Building CampusCode on Spring Boot',
+    description:
+      'An async Spring Boot pipeline, a knowledge graph and a typed output firewall that keep a small local model honest.',
+    articleUrl:
+      'https://medium.com/@ojashwatiwari2038/from-github-url-to-evidence-backed-report-building-campuscode-on-spring-boot-33ccbd98d18b',
+    date: 'Dec 20, 2026',
+    readTime: '7 min read',
+    tags: ['Spring Boot', 'Java', 'Spring AI', 'Cognee', 'Ollama', 'Docker'],
+    coverImage: '/images/campuscode-architecture.svg',
+    coverAlt:
+      'CampusCode architecture diagram showing the asynchronous repository audit pipeline with Spring Boot API, Cognee knowledge graph, Gemini evaluation, and PostgreSQL storage',
+  },
+  {
+    id: 'omnisearch-medium',
+    platform: 'Medium',
+    title: 'Building OmniSearch: a multimodal research engine on Spring Boot and WebFlux',
+    description:
+      'A technical write-up covering OmniSearch’s reactive WebFlux pipeline, upload and thread bounds, and production-readiness plan.',
+    articleUrl:
+      'https://medium.com/@ojashwatiwari2038/building-omnisearch-a-multimodal-research-engine-on-spring-boot-and-webflux-3a50bc52e2fa',
+    date: 'Dec 19, 2026',
+    readTime: '4 min read',
+    tags: ['Spring Boot', 'WebFlux', 'Spring AI', 'Gemini', 'Docker'],
+    coverImage: '/images/omnisearch-architecture.svg',
+    coverAlt:
+      'OmniSearch architecture diagram showing Browser UI, OmnisearchController, MultimodalAttachmentService, Groq transcription, SearchQueryPlanner, OmnisearchOrchestrator, Tavily, and ResponseGenerationAgent',
+  },
+];
 
 export const ABOUT = {
   text: 'I am a final-year B.Tech Computer Science student at SRM University, Sonipat, graduating in 2027. I like building tested Java and Spring Boot backends, clean REST and SSE APIs, and applied GenAI pipelines that enforce clear resource and data limits. My recent work covers reactive multimodal search in OmniSearch, automated repository auditing in CampusCode, and local multi-agent RAG with PII masking. In my day-to-day workflow, I use GitHub Copilot, Gemini, and Claude to write tests, debug faster, and ship reliable code. I am looking for 2027 graduate backend or applied GenAI engineering roles.',

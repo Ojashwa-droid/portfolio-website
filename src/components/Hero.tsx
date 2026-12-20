@@ -5,7 +5,7 @@ export default function Hero() {
   return (
     <section
       id="top"
-      className="hero-dots relative overflow-hidden border-b border-white/15 bg-black text-white"
+      className="hero-dots relative isolate overflow-hidden border-b border-white/15 bg-black text-white"
     >
       <div className="mx-auto max-w-[1440px] px-4 py-14 sm:px-8 sm:py-20 lg:px-14 lg:py-24">
         <div className="hero-rise mb-8" style={{ animationDelay: '0ms' }}>
