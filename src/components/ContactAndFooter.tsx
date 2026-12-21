@@ -127,6 +127,7 @@ export default function ContactAndFooter() {
             </a>
           </nav>
           <p>Built with React, TypeScript, Vite, and Tailwind CSS.</p>
+          <p>Privacy-friendly analytics, no cookies.</p>
         </div>
       </footer>
     </>
