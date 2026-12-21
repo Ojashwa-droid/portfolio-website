@@ -25,27 +25,21 @@ const socialImage = `
   </svg>
 `;
 
-const iconSvg = (size) => `
-  <svg xmlns="http://www.w3.org/2000/svg" width="${size}" height="${size}" viewBox="0 0 180 180">
-    <rect width="180" height="180" rx="32" fill="#090909"/>
-    <rect x="5" y="5" width="170" height="170" rx="28" fill="none" stroke="#ffffff" stroke-width="3"/>
-    <path d="M25 35h34" stroke="#a7f3d0" stroke-width="6" stroke-linecap="round"/>
-    <text x="90" y="119" fill="#ffffff" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="72" font-weight="700">OT</text>
-  </svg>
-`;
-
 await mkdir(publicDir, { recursive: true });
 
 await sharp(Buffer.from(socialImage))
   .png({ compressionLevel: 9 })
   .toFile(resolve(publicDir, 'og-image.png'));
 
-const appleTouchIcon = await sharp(Buffer.from(iconSvg(180)))
-  .png({ compressionLevel: 9 })
-  .toBuffer();
-const faviconPng = await sharp(Buffer.from(iconSvg(32)))
-  .png({ compressionLevel: 9 })
-  .toBuffer();
+const profilePhotoPath = resolve(publicDir, 'images/profile-photo.png');
+const createProfileIcon = (size) =>
+  sharp(profilePhotoPath)
+    .resize(size, size, { fit: 'cover' })
+    .png({ compressionLevel: 9 })
+    .toBuffer();
+
+const appleTouchIcon = await createProfileIcon(180);
+const faviconPng = await createProfileIcon(32);
 
 await writeFile(resolve(publicDir, 'apple-touch-icon.png'), appleTouchIcon);
 await writeFile(resolve(publicDir, 'favicon-32x32.png'), faviconPng);
