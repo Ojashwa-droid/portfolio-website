@@ -172,6 +172,47 @@ html.dark {
   animation: stage-in 0.32s ease-out both;
 }
 
+.intro-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 99999;
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  gap: 1.25rem;
+  background-color: var(--bg);
+  color: var(--text-h);
+  opacity: 1;
+  transition: opacity 250ms ease-out;
+}
+
+.intro-overlay.is-exiting {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.intro-name {
+  display: block;
+  width: min(279px, 88vw);
+  height: auto;
+  image-rendering: pixelated;
+}
+
+.intro-subtitle {
+  margin: 0;
+  font-size: clamp(0.65rem, 2.7vw, 0.875rem);
+  letter-spacing: 0.04em;
+  opacity: 0;
+  text-align: center;
+  animation: intro-subtitle-in 150ms steps(3, end) 800ms forwards;
+}
+
+@keyframes intro-subtitle-in {
+  to {
+    opacity: 1;
+  }
+}
+
 /* Scroll-triggered reveal (.reveal -> .reveal-in) */
 .reveal {
   opacity: 0;
@@ -247,10 +288,15 @@ html.dark {
 
   .page-transition,
   .hero-rise,
-  .case-stage-in {
+  .case-stage-in,
+  .intro-subtitle {
     opacity: 1;
     animation: none;
     transform: none;
+  }
+
+  .intro-overlay {
+    transition: none;
   }
 
   .reveal,
