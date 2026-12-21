@@ -6,6 +6,7 @@ import EducationSection from './components/EducationSection';
 import FAQSection from './components/FAQSection';
 import Header from './components/Header';
 import Hero from './components/Hero';
+import NameIntro from './components/NameIntro';
 import ProjectsShowcase from './components/ProjectsShowcase';
 import ProofStrip from './components/ProofStrip';
 import TechStack from './components/TechStack';
@@ -39,21 +40,24 @@ function App() {
   }, [isDark]);
 
   return (
-    <div className="page-transition min-h-screen bg-canvas text-body selection:bg-skyaccent selection:text-white">
-      <Header isDark={isDark} onToggleTheme={() => setIsDark((prev) => !prev)} />
-      <main>
-        <Hero />
-        <ProofStrip />
-        <ProjectsShowcase />
-        <TechStack />
-        <CompetitiveProgramming />
-        <WritingSection />
-        <AboutSection />
-        <EducationSection />
-        <FAQSection />
-      </main>
-      <ContactAndFooter />
-    </div>
+    <>
+      <NameIntro />
+      <div className="page-transition min-h-screen bg-canvas text-body selection:bg-skyaccent selection:text-white">
+        <Header isDark={isDark} onToggleTheme={() => setIsDark((prev) => !prev)} />
+        <main>
+          <Hero />
+          <ProofStrip />
+          <ProjectsShowcase />
+          <TechStack />
+          <CompetitiveProgramming />
+          <WritingSection />
+          <AboutSection />
+          <EducationSection />
+          <FAQSection />
+        </main>
+        <ContactAndFooter />
+      </div>
+    </>
   );
 }
 
