@@ -56,6 +56,33 @@ html.dark {
   }
 }
 
+.prose-justify {
+  text-align: justify;
+  text-align-last: left;
+  text-justify: inter-word;
+  hyphens: auto;
+  overflow-wrap: break-word;
+  word-spacing: normal;
+}
+
+@media (max-width: 640px) {
+  .prose-justify {
+    text-align: left;
+  }
+}
+
+@media (min-width: 641px) and (max-width: 1023px) {
+  #writing .prose-justify {
+    text-align: left;
+  }
+}
+
+@media (min-width: 641px) and (max-width: 920px) {
+  #about .prose-justify {
+    text-align: left;
+  }
+}
+
 .hero-dots {
   background-image: radial-gradient(rgba(255, 255, 255, 0.16) 1px, transparent 1px);
   background-size: 22px 22px;

@@ -3,6 +3,7 @@ import AboutSection from './components/AboutSection';
 import CompetitiveProgramming from './components/CompetitiveProgramming';
 import ContactAndFooter from './components/ContactAndFooter';
 import EducationSection from './components/EducationSection';
+import FAQSection from './components/FAQSection';
 import Header from './components/Header';
 import Hero from './components/Hero';
 import ProjectsShowcase from './components/ProjectsShowcase';
@@ -49,6 +50,7 @@ function App() {
         <WritingSection />
         <AboutSection />
         <EducationSection />
+        <FAQSection />
       </main>
       <ContactAndFooter />
     </div>

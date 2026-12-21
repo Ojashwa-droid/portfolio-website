@@ -19,6 +19,8 @@ export interface ProjectItem {
   whyItMatters: string;
   stack: string[];
   diagramUrl: string;
+  diagramWidth: number;
+  diagramHeight: number;
   diagramAlt: string;
   diagramCaption: string;
   links: ProjectLink[];
@@ -47,13 +49,15 @@ export interface WritingPost {
   readTime: string;
   tags: string[];
   coverImage: string;
+  coverWidth: number;
+  coverHeight: number;
   coverAlt: string;
 }
 
 export const PROFILE = {
   name: 'Ojashwa Tripathi',
   shortMark: 'OT',
-  role: 'Backend and GenAI engineer | Java, Spring Boot, agentic RAG',
+  role: 'Backend and GenAI engineer | Java, Spring Boot, Spring AI',
   valueStatement:
     'I build clean, tested backend services with Java, Spring Boot, and REST APIs, and ship live GenAI applications and agentic RAG pipelines. I use AI tools like GitHub Copilot, Gemini, and Claude to code, debug, and ship faster.',
   availability: 'Open to 2027 graduate roles | Delhi NCR',
@@ -64,7 +68,7 @@ export const PROFILE = {
   leetcodeUrl: 'https://leetcode.com/Plasma-123',
   liveProjectUrl: 'https://omnisearch.ojashwa.me/',
   resumePath: '/Ojashwa_Tripathi_Resume.pdf',
-  profileImageUrl: '/images/profile-photo.jpeg',
+  profileImageUrl: '/images/profile-photo.png',
   profileImageAlt: 'Portrait of Ojashwa Tripathi, final-year B.Tech Computer Science student',
 } as const;
 
@@ -108,6 +112,8 @@ export const PROJECTS: ProjectItem[] = [
       'Groq Whisper',
     ],
     diagramUrl: '/images/omnisearch-architecture.svg',
+    diagramWidth: 2263,
+    diagramHeight: 1439,
     diagramAlt:
       'OmniSearch architecture diagram showing Browser UI, OmnisearchController, MultimodalAttachmentService, Groq transcription, SearchQueryPlanner, OmnisearchOrchestrator, Tavily, and ResponseGenerationAgent',
     diagramCaption:
@@ -153,8 +159,7 @@ export const PROJECTS: ProjectItem[] = [
       ],
       hardProblem:
         'Slow or malformed multipart uploads could tie up parsing threads. Running parsing on a 3-thread bounded executor with a 30s timeout prevents resource exhaustion.',
-      improveNext:
-        'Add automated integration tests for timeout and partial-stream failure paths.',
+      improveNext: 'Add automated integration tests for timeout and partial-stream failure paths.',
     },
   },
   {
@@ -182,6 +187,8 @@ export const PROJECTS: ProjectItem[] = [
       'Docker',
     ],
     diagramUrl: '/images/campuscode-architecture.svg',
+    diagramWidth: 1750,
+    diagramHeight: 989,
     diagramAlt:
       'CampusCode architecture diagram showing the asynchronous repository audit pipeline with Spring Boot API, Cognee knowledge graph, Gemini evaluation, and PostgreSQL storage',
     diagramCaption:
@@ -227,8 +234,7 @@ export const PROJECTS: ProjectItem[] = [
       ],
       hardProblem:
         'Preventing context overflow on multi-file queries. Enforcing top-k=8 deduplication with a 40,000-token cap keeps prompts bounded.',
-      improveNext:
-        'Expose per-dimension audit diffs across repository commits.',
+      improveNext: 'Expose per-dimension audit diffs across repository commits.',
     },
   },
   {
@@ -247,13 +253,13 @@ export const PROJECTS: ProjectItem[] = [
       'Keeps sensitive documents local, masks PII before inference, and catches unsupported answers before returning them to the user.',
     stack: ['Java', 'Spring AI', 'Docker', 'Ollama', 'Qdrant', 'Llama 3.2'],
     diagramUrl: '/images/agentic-rag-architecture.svg',
+    diagramWidth: 1748,
+    diagramHeight: 929,
     diagramAlt:
       'Agentic RAG Engine architecture diagram showing document ingestion, Qdrant vector index, pre-retrieval stages, PII masking, local Ollama Llama 3.2 generation, and iterative evaluator verification',
     diagramCaption:
       'Agentic RAG Engine: document ingestion into Qdrant, pre-retrieval conditioning, PII filtering, and iterative local evaluation.',
-    links: [
-      { label: 'GitHub', href: 'https://github.com/Ojashwa-droid/Agentic-RAG-System' },
-    ],
+    links: [{ label: 'GitHub', href: 'https://github.com/Ojashwa-droid/Agentic-RAG-System' }],
     caseStudy: {
       problem:
         'Local document Q&A can miss relevant evidence when a question and its source use different wording or languages. Sensitive text also needs protection before it reaches the model.',
@@ -365,6 +371,8 @@ export const WRITING_POSTS: WritingPost[] = [
     readTime: '7 min read',
     tags: ['Spring Boot', 'Java', 'Spring AI', 'Cognee', 'Ollama', 'Docker'],
     coverImage: '/images/campuscode-architecture.svg',
+    coverWidth: 2188,
+    coverHeight: 1236,
     coverAlt:
       'CampusCode architecture diagram showing the asynchronous repository audit pipeline with Spring Boot API, Cognee knowledge graph, Gemini evaluation, and PostgreSQL storage',
   },
@@ -380,6 +388,8 @@ export const WRITING_POSTS: WritingPost[] = [
     readTime: '4 min read',
     tags: ['Spring Boot', 'WebFlux', 'Spring AI', 'Gemini', 'Docker'],
     coverImage: '/images/omnisearch-architecture.svg',
+    coverWidth: 2829,
+    coverHeight: 1799,
     coverAlt:
       'OmniSearch architecture diagram showing Browser UI, OmnisearchController, MultimodalAttachmentService, Groq transcription, SearchQueryPlanner, OmnisearchOrchestrator, Tavily, and ResponseGenerationAgent',
   },

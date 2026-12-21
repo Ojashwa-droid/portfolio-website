@@ -18,7 +18,7 @@ export default function CompetitiveProgramming() {
             <h2 className="font-sans text-xl font-bold text-white sm:text-2xl">
               Competitive Programming
             </h2>
-            <p className="mt-1 font-mono text-xs leading-relaxed text-zinc-300">
+            <p className="prose-justify mt-1 font-mono text-xs leading-relaxed text-zinc-300">
               {COMPETITIVE_PROGRAMMING.summary}
             </p>
           </div>
@@ -27,7 +27,7 @@ export default function CompetitiveProgramming() {
           href={COMPETITIVE_PROGRAMMING.profileUrl}
           target="_blank"
           rel="noopener noreferrer"
-          className="btn-spring group inline-flex shrink-0 items-center gap-1.5 rounded-full border border-white/30 bg-white/10 px-4 py-2 font-mono text-xs font-semibold text-white hover:bg-white/15"
+          className="btn-spring group inline-flex w-auto min-h-11 shrink-0 self-start items-center gap-2 rounded-full border border-white/30 bg-white/10 px-[22px] py-3 font-mono text-xs font-semibold text-white hover:bg-white/15 sm:self-center"
         >
           <span>LeetCode Profile</span>
           <ArrowUpRight className="link-arrow-icon h-3.5 w-3.5" aria-hidden="true" />

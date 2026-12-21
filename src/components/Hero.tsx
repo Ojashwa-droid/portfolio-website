@@ -24,7 +24,7 @@ export default function Hero() {
             </h1>
 
             <p
-              className="hero-rise mt-5 max-w-2xl font-mono text-sm leading-relaxed text-zinc-300 sm:text-[15px]"
+              className="hero-rise mt-5 max-w-[70ch] prose-justify font-mono text-sm leading-relaxed text-zinc-300 sm:text-[15px]"
               style={{ animationDelay: '200ms' }}
             >
               {PROFILE.valueStatement}
@@ -101,6 +101,8 @@ export default function Hero() {
             <img
               src={PROFILE.profileImageUrl}
               alt={PROFILE.profileImageAlt}
+              width={1024}
+              height={1024}
               fetchPriority="high"
               className="aspect-square w-52 rounded-full border border-white/30 object-cover object-center shadow-[0_0_0_8px_rgba(255,255,255,0.04)] sm:w-64 lg:w-80"
             />

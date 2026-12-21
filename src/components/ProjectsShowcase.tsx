@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { ArrowRight, ArrowUpRight, ChevronDown, Layers } from 'lucide-react';
 import { PROJECTS } from '@/data/portfolio';
 import { useReveal } from '@/hooks/useReveal';
+import ArchitectureDiagramViewer from './ArchitectureDiagramViewer';
 
 export default function ProjectsShowcase() {
   const [selectedId, setSelectedId] = useState<string>(PROJECTS[0].id);
@@ -51,7 +52,7 @@ export default function ProjectsShowcase() {
                   <p className="font-mono text-[11px] font-bold uppercase tracking-wider text-skyaccent">
                     What I built
                   </p>
-                  <p className="mt-1 font-mono text-xs leading-relaxed text-body">
+                  <p className="prose-justify mt-1 max-w-[70ch] font-mono text-xs leading-relaxed text-body lg:!text-left">
                     {project.whatIBuilt}
                   </p>
                 </div>
@@ -64,7 +65,7 @@ export default function ProjectsShowcase() {
                     {project.how.map((bullet) => (
                       <li
                         key={bullet}
-                        className="font-mono text-xs leading-relaxed text-body before:mr-2 before:text-skyaccent before:content-['▸']"
+                        className="prose-justify max-w-[70ch] font-mono text-xs leading-relaxed text-body before:mr-2 before:text-skyaccent before:content-['▸'] lg:!text-left"
                       >
                         {bullet}
                       </li>
@@ -76,7 +77,7 @@ export default function ProjectsShowcase() {
                   <p className="font-mono text-[11px] font-bold uppercase tracking-wider text-skyaccent">
                     Why it matters
                   </p>
-                  <p className="mt-1 font-mono text-xs leading-relaxed text-body">
+                  <p className="prose-justify mt-1 max-w-[70ch] font-mono text-xs leading-relaxed text-body lg:!text-left">
                     {project.whyItMatters}
                   </p>
                 </div>
@@ -174,7 +175,7 @@ export default function ProjectsShowcase() {
               <p className="font-mono text-[11px] font-semibold uppercase tracking-[0.16em] text-[#a7f3d0]">
                 Problem
               </p>
-              <p className="mt-1 font-mono text-xs leading-relaxed text-white">
+              <p className="prose-justify mt-1 max-w-[70ch] font-mono text-xs leading-relaxed text-white">
                 {activeProject.caseStudy.problem}
               </p>
             </div>
@@ -206,12 +207,15 @@ export default function ProjectsShowcase() {
             <figure className="mt-6 overflow-hidden rounded-xl border border-black bg-[#fffdf7] p-2 text-black shadow-[4px_4px_0_0_#000] sm:p-4">
               <div className="mb-3 flex flex-wrap items-center justify-between gap-2 border-b border-dashed border-black/20 pb-2.5">
                 <span className="font-mono text-xs font-bold uppercase tracking-wider text-[#0F5C48]">
-                  Architecture Diagram — {activeProject.title}
+                  Architecture Diagram: {activeProject.title}
                 </span>
+                <ArchitectureDiagramViewer project={activeProject} />
               </div>
               <img
                 src={activeProject.diagramUrl}
                 alt={activeProject.diagramAlt}
+                width={activeProject.diagramWidth}
+                height={activeProject.diagramHeight}
                 className="h-auto w-full max-w-full rounded-lg object-contain"
               />
               <figcaption className="mt-3 font-mono text-xs leading-relaxed text-zinc-700">

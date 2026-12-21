@@ -11,12 +11,14 @@ function WritingCard({ post }: { post: WritingPost }) {
       className="brutalist-box brutalist-interactive group flex flex-col justify-between gap-6 bg-surface p-6 sm:flex-row sm:items-center sm:p-8"
     >
       <div className="flex min-w-0 flex-1 flex-col gap-5 sm:flex-row sm:items-center">
-        <div className="aspect-[16/10] w-full shrink-0 overflow-hidden rounded-lg border border-line/20 bg-[#fffdf7] p-1.5 sm:w-44">
+        <div className="w-full shrink-0 overflow-hidden rounded-lg border border-line/20 bg-[#fffdf7] p-1.5 sm:w-44">
           <img
             src={post.coverImage}
             alt={post.coverAlt}
+            width={post.coverWidth}
+            height={post.coverHeight}
             loading="lazy"
-            className="h-full w-full rounded object-cover object-top"
+            className="block h-auto w-full max-w-full rounded object-contain"
           />
         </div>
 
@@ -35,7 +37,9 @@ function WritingCard({ post }: { post: WritingPost }) {
           </div>
 
           <h3 className="mt-2 font-sans text-xl font-bold text-ink sm:text-2xl">{post.title}</h3>
-          <p className="mt-2 font-mono text-xs leading-relaxed text-body">{post.description}</p>
+          <p className="prose-justify mt-2 max-w-[70ch] font-mono text-xs leading-relaxed text-body">
+            {post.description}
+          </p>
 
           <div className="mt-3 flex flex-wrap gap-1.5">
             {post.tags.map((tag) => (
