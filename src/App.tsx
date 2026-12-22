@@ -11,6 +11,7 @@ import ProjectsShowcase from './components/ProjectsShowcase';
 import ProofStrip from './components/ProofStrip';
 import TechStack from './components/TechStack';
 import WritingSection from './components/WritingSection';
+import { useSeason } from './seasons/useSeason';
 
 function App() {
   const [isDark, setIsDark] = useState<boolean>(() => {
@@ -24,6 +25,9 @@ function App() {
     }
     return false;
   });
+
+  const { activeSeason, enabled, toggle } = useSeason();
+  const SeasonEffect = activeSeason?.Effect;
 
   useEffect(() => {
     const root = document.documentElement;
@@ -42,8 +46,15 @@ function App() {
   return (
     <>
       <NameIntro />
+      {SeasonEffect && enabled && <SeasonEffect />}
       <div className="page-transition min-h-screen bg-canvas text-body selection:bg-skyaccent selection:text-white">
-        <Header isDark={isDark} onToggleTheme={() => setIsDark((prev) => !prev)} />
+        <Header
+          isDark={isDark}
+          onToggleTheme={() => setIsDark((prev) => !prev)}
+          season={activeSeason}
+          seasonEnabled={enabled}
+          onToggleSeason={toggle}
+        />
         <main>
           <Hero />
           <ProofStrip />

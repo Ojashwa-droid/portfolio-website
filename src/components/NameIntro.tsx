@@ -18,7 +18,7 @@ const GLYPHS: Record<string, number[]> = {
 
 const NAME_WIDTH = (7 * 6 + 3 + 8 * 6) * CELL;
 const NAME_HEIGHT = 7 * CELL;
-const INTRO_DURATION = 1200;
+const INTRO_DURATION = 2200;
 
 function shouldShowIntro() {
   if (typeof window === 'undefined') return false;
@@ -149,7 +149,6 @@ export default function NameIntro() {
       aria-hidden="true"
     >
       <canvas ref={canvasRef} className="intro-name" width={NAME_WIDTH} height={NAME_HEIGHT} />
-      <p className="intro-subtitle">Java Backend and GenAI Engineer</p>
     </div>
   );
 }

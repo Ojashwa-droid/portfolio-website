@@ -1,13 +1,24 @@
 import { useEffect, useState } from 'react';
 import { FileDown, Moon, Sun } from 'lucide-react';
 import { NAV_ITEMS, PROFILE } from '@/data/portfolio';
+import type { Season } from '@/seasons/types';
+import ScrollProgress from './ScrollProgress';
 
 interface HeaderProps {
   isDark: boolean;
   onToggleTheme: () => void;
+  season: Season | null;
+  seasonEnabled: boolean;
+  onToggleSeason: () => void;
 }
 
-export default function Header({ isDark, onToggleTheme }: HeaderProps) {
+export default function Header({
+  isDark,
+  onToggleTheme,
+  season,
+  seasonEnabled,
+  onToggleSeason,
+}: HeaderProps) {
   const [activeHref, setActiveHref] = useState<string>(() => {
     if (typeof window !== 'undefined' && window.location.hash) {
       return window.location.hash;
@@ -43,6 +54,8 @@ export default function Header({ isDark, onToggleTheme }: HeaderProps) {
     return () => observer.disconnect();
   }, []);
 
+  const SeasonIcon = season?.icon;
+
   return (
     <header className="sticky top-0 z-40 border-b border-line/15 bg-canvas">
       <div className="mx-auto flex h-14 max-w-[1440px] items-center justify-between gap-2 px-4 sm:px-8 lg:px-14">
@@ -66,6 +79,20 @@ export default function Header({ isDark, onToggleTheme }: HeaderProps) {
         </nav>
 
         <div className="flex shrink-0 items-center gap-2">
+          {season && SeasonIcon && (
+            <button
+              type="button"
+              onClick={onToggleSeason}
+              aria-label={season.toggleLabel.ariaLabel}
+              aria-pressed={seasonEnabled}
+              title={seasonEnabled ? season.toggleLabel.enabled : season.toggleLabel.disabled}
+              className={`btn-spring inline-flex h-9 w-9 items-center justify-center rounded-full border border-line/20 bg-surface hover:bg-subtle ${
+                seasonEnabled ? 'text-skyaccent' : 'text-muted'
+              }`}
+            >
+              <SeasonIcon className="h-3.5 w-3.5" aria-hidden="true" />
+            </button>
+          )}
           <button
             type="button"
             onClick={onToggleTheme}
@@ -122,6 +149,7 @@ export default function Header({ isDark, onToggleTheme }: HeaderProps) {
           );
         })}
       </nav>
+      <ScrollProgress />
     </header>
   );
 }

@@ -7,6 +7,7 @@ export default function CompetitiveProgramming() {
 
   return (
     <section
+      data-season-surface="dark"
       ref={ref}
       id="competitive-programming"
       className={`reveal ${revealed ? 'reveal-in' : ''} border-b border-white/15 bg-[#141416] py-12 text-white sm:py-14`}
@@ -27,6 +28,7 @@ export default function CompetitiveProgramming() {
           href={COMPETITIVE_PROGRAMMING.profileUrl}
           target="_blank"
           rel="noopener noreferrer"
+          data-season-ledge="pill"
           className="btn-spring group inline-flex w-auto min-h-11 shrink-0 self-start items-center gap-2 rounded-full border border-white/30 bg-white/10 px-[22px] py-3 font-mono text-xs font-semibold text-white hover:bg-white/15 sm:self-center"
         >
           <span>LeetCode Profile</span>
