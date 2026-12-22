@@ -35,6 +35,7 @@ export default function ProjectsShowcase() {
           {PROJECTS.map((project) => (
             <article
               key={project.id}
+              data-snow-ledge
               className="brutalist-box brutalist-interactive flex flex-col justify-between bg-surface p-6"
             >
               <div>
@@ -125,6 +126,8 @@ export default function ProjectsShowcase() {
 
         <div
           id="case-study"
+          data-snow="dark"
+          data-snow-ledge
           className="blueprint-grid relative isolate mt-14 overflow-hidden rounded-2xl border border-black p-5 text-white shadow-lg sm:p-8 lg:p-10"
         >
           <div className="mb-4 flex items-center justify-between font-mono text-[10px] tracking-[0.25em] text-white/60">
@@ -184,6 +187,7 @@ export default function ProjectsShowcase() {
               {activeProject.caseStudy.architecture.map((stage, idx) => (
                 <div
                   key={stage.step}
+                  data-snow="light"
                   className="relative flex flex-col justify-between rounded-xl border border-black bg-[#f8fafc] p-5 text-black shadow-[4px_4px_0_0_#000]"
                 >
                   <div>
@@ -204,7 +208,7 @@ export default function ProjectsShowcase() {
               ))}
             </div>
 
-            <figure className="mt-6 overflow-hidden rounded-xl border border-black bg-[#fffdf7] p-2 text-black shadow-[4px_4px_0_0_#000] sm:p-4">
+            <figure data-snow="light" className="mt-6 overflow-hidden rounded-xl border border-black bg-[#fffdf7] p-2 text-black shadow-[4px_4px_0_0_#000] sm:p-4">
               <div className="mb-3 flex flex-wrap items-center justify-between gap-2 border-b border-dashed border-black/20 pb-2.5">
                 <span className="font-mono text-xs font-bold uppercase tracking-wider text-[#0F5C48]">
                   Architecture Diagram: {activeProject.title}

@@ -27,7 +27,7 @@ export default function ContactAndFooter() {
         className={`reveal ${revealed ? 'reveal-in' : ''} border-b border-line/15 bg-subtle py-16 sm:py-20`}
       >
         <div className="mx-auto max-w-[1440px] px-4 sm:px-8 lg:px-14">
-          <div className="brutalist-box rounded-2xl bg-surface p-6 sm:p-10">
+          <div data-snow-ledge className="brutalist-box rounded-2xl bg-surface p-6 sm:p-10">
             <div className="flex flex-col justify-between gap-8 lg:flex-row lg:items-center">
               <div>
                 <p className="font-mono text-xs font-semibold uppercase tracking-[0.18em] text-skyaccent">

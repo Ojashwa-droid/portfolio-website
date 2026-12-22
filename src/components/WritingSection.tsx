@@ -8,6 +8,7 @@ function WritingCard({ post }: { post: WritingPost }) {
       href={post.articleUrl}
       target="_blank"
       rel="noopener noreferrer"
+      data-snow-ledge
       className="brutalist-box brutalist-interactive group flex flex-col justify-between gap-6 bg-surface p-6 sm:flex-row sm:items-center sm:p-8"
     >
       <div className="flex min-w-0 flex-1 flex-col gap-5 sm:flex-row sm:items-center">

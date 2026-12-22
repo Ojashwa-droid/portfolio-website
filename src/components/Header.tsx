@@ -1,13 +1,15 @@
 import { useEffect, useState } from 'react';
-import { FileDown, Moon, Sun } from 'lucide-react';
+import { FileDown, Moon, Snowflake, Sun } from 'lucide-react';
 import { NAV_ITEMS, PROFILE } from '@/data/portfolio';
+import ScrollProgress from './ScrollProgress';
 
 interface HeaderProps {
   isDark: boolean;
   onToggleTheme: () => void;
+  snow: { available: boolean; enabled: boolean; toggle: () => void };
 }
 
-export default function Header({ isDark, onToggleTheme }: HeaderProps) {
+export default function Header({ isDark, onToggleTheme, snow }: HeaderProps) {
   const [activeHref, setActiveHref] = useState<string>(() => {
     if (typeof window !== 'undefined' && window.location.hash) {
       return window.location.hash;
@@ -66,6 +68,20 @@ export default function Header({ isDark, onToggleTheme }: HeaderProps) {
         </nav>
 
         <div className="flex shrink-0 items-center gap-2">
+          {snow.available && (
+            <button
+              type="button"
+              onClick={snow.toggle}
+              aria-label="Snow effect"
+              aria-pressed={snow.enabled}
+              title={snow.enabled ? 'Turn snow off' : 'Turn snow on'}
+              className={`btn-spring inline-flex h-9 w-9 items-center justify-center rounded-full border border-line/20 bg-surface hover:bg-subtle ${
+                snow.enabled ? 'text-skyaccent' : 'text-muted'
+              }`}
+            >
+              <Snowflake className="h-3.5 w-3.5" aria-hidden="true" />
+            </button>
+          )}
           <button
             type="button"
             onClick={onToggleTheme}
@@ -122,6 +138,7 @@ export default function Header({ isDark, onToggleTheme }: HeaderProps) {
           );
         })}
       </nav>
+      <ScrollProgress />
     </header>
   );
 }

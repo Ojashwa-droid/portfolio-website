@@ -9,8 +9,10 @@ import Hero from './components/Hero';
 import NameIntro from './components/NameIntro';
 import ProjectsShowcase from './components/ProjectsShowcase';
 import ProofStrip from './components/ProofStrip';
+import Snowfall from './components/Snowfall';
 import TechStack from './components/TechStack';
 import WritingSection from './components/WritingSection';
+import { useSnow } from './hooks/useSnow';
 
 function App() {
   const [isDark, setIsDark] = useState<boolean>(() => {
@@ -24,6 +26,8 @@ function App() {
     }
     return false;
   });
+
+  const snow = useSnow();
 
   useEffect(() => {
     const root = document.documentElement;
@@ -42,8 +46,13 @@ function App() {
   return (
     <>
       <NameIntro />
+      {snow.available && snow.enabled && <Snowfall />}
       <div className="page-transition min-h-screen bg-canvas text-body selection:bg-skyaccent selection:text-white">
-        <Header isDark={isDark} onToggleTheme={() => setIsDark((prev) => !prev)} />
+        <Header
+          isDark={isDark}
+          onToggleTheme={() => setIsDark((prev) => !prev)}
+          snow={snow}
+        />
         <main>
           <Hero />
           <ProofStrip />
