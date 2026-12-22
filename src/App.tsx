@@ -9,10 +9,9 @@ import Hero from './components/Hero';
 import NameIntro from './components/NameIntro';
 import ProjectsShowcase from './components/ProjectsShowcase';
 import ProofStrip from './components/ProofStrip';
-import Snowfall from './components/Snowfall';
 import TechStack from './components/TechStack';
 import WritingSection from './components/WritingSection';
-import { useSnow } from './hooks/useSnow';
+import { useSeason } from './seasons/useSeason';
 
 function App() {
   const [isDark, setIsDark] = useState<boolean>(() => {
@@ -27,7 +26,8 @@ function App() {
     return false;
   });
 
-  const snow = useSnow();
+  const { activeSeason, enabled, toggle } = useSeason();
+  const SeasonEffect = activeSeason?.Effect;
 
   useEffect(() => {
     const root = document.documentElement;
@@ -46,12 +46,14 @@ function App() {
   return (
     <>
       <NameIntro />
-      {snow.available && snow.enabled && <Snowfall />}
+      {SeasonEffect && enabled && <SeasonEffect />}
       <div className="page-transition min-h-screen bg-canvas text-body selection:bg-skyaccent selection:text-white">
         <Header
           isDark={isDark}
           onToggleTheme={() => setIsDark((prev) => !prev)}
-          snow={snow}
+          season={activeSeason}
+          seasonEnabled={enabled}
+          onToggleSeason={toggle}
         />
         <main>
           <Hero />

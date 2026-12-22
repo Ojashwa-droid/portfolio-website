@@ -13,7 +13,7 @@ export default function EducationSection() {
     >
       <div className="mx-auto max-w-[1440px] px-4 sm:px-8 lg:px-14">
         <p className="font-mono text-xs uppercase tracking-[0.2em] text-muted">Education</p>
-        <div data-snow-ledge className="brutalist-box brutalist-interactive mt-4 flex flex-col justify-between gap-4 bg-surface p-6 sm:flex-row sm:items-center">
+        <div data-season-ledge className="brutalist-box brutalist-interactive mt-4 flex flex-col justify-between gap-4 bg-surface p-6 sm:flex-row sm:items-center">
           <div className="flex items-start gap-3">
             <GraduationCap className="mt-1 h-5 w-5 shrink-0 text-skyaccent" aria-hidden="true" />
             <div>

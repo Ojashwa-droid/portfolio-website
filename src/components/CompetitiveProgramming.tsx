@@ -7,7 +7,7 @@ export default function CompetitiveProgramming() {
 
   return (
     <section
-      data-snow="dark"
+      data-season-surface="dark"
       ref={ref}
       id="competitive-programming"
       className={`reveal ${revealed ? 'reveal-in' : ''} border-b border-white/15 bg-[#141416] py-12 text-white sm:py-14`}

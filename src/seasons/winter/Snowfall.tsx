@@ -1,16 +1,19 @@
 import { useEffect, useRef } from 'react';
+import {
+  AMBIENT_PER_SECOND,
+  BIN,
+  CURSOR_RADIUS,
+  EDGE_INSET,
+  FLAKE_COUNTS,
+  MAX_DEBRIS,
+  MAX_DEPTH,
+  MAX_PIXEL_RATIO,
+  ON_DARK,
+  ON_LIGHT,
+} from './config';
 
-// Flake colours per surface. A surface is marked with data-snow="dark" or "light";
-// anything unmarked follows the site theme.
-const ON_DARK = '#eef6ff';
-const ON_LIGHT = '#9dbbd6';
-
-const BIN = 6; // px width of one column of settled snow
-const MAX_DEPTH = 15; // px, at the top of the tallest mound
-const EDGE_INSET = 10; // keeps snow off rounded corners
-const CURSOR_RADIUS = 100;
-const AMBIENT_PER_SECOND = 14; // extra settling so piles show up within seconds
-const MAX_DEBRIS = 80;
+// Flake colours use data-season-surface="dark" or "light"; unmarked surfaces
+// follow the site theme.
 
 interface Flake {
   x: number;
@@ -69,7 +72,7 @@ export default function Snowfall() {
     const pointer = { x: -999, y: -999, dx: 0, dy: 0 };
 
     const resize = () => {
-      const ratio = Math.min(2, window.devicePixelRatio || 1);
+      const ratio = Math.min(MAX_PIXEL_RATIO, window.devicePixelRatio || 1);
       const newWidth = document.documentElement.clientWidth;
       const widthChanged = newWidth !== width;
       width = newWidth;
@@ -81,7 +84,8 @@ export default function Snowfall() {
       context.setTransform(ratio, 0, 0, ratio, 0, 0);
       // Mobile address bars change only the height, so keep the flakes then.
       if (widthChanged) {
-        const count = width < 768 ? 50 : 120;
+        const count =
+          width < FLAKE_COUNTS.breakpoint ? FLAKE_COUNTS.mobile : FLAKE_COUNTS.desktop;
         flakes = Array.from({ length: count }, () => createFlake(width, height));
       }
     };
@@ -131,10 +135,13 @@ export default function Snowfall() {
       const themeColor = isDark ? ON_DARK : ON_LIGHT;
       const header = document.querySelector('header')?.getBoundingClientRect();
       const headerBottom = header?.bottom ?? 0;
-      const surfaces = Array.from(document.querySelectorAll<HTMLElement>('[data-snow]'), (el) => ({
-        rect: el.getBoundingClientRect(),
-        color: el.dataset.snow === 'dark' ? ON_DARK : ON_LIGHT,
-      }));
+      const surfaces = Array.from(
+        document.querySelectorAll<HTMLElement>('[data-season-surface]'),
+        (el) => ({
+          rect: el.getBoundingClientRect(),
+          color: el.dataset.seasonSurface === 'dark' ? ON_DARK : ON_LIGHT,
+        })
+      );
       const hero = document.getElementById('top')?.getBoundingClientRect();
 
       // Innermost surface wins: nested elements come later in document order.
@@ -146,7 +153,7 @@ export default function Snowfall() {
         return themeColor;
       };
 
-      const ledges = Array.from(document.querySelectorAll('[data-snow-ledge]'), (el) => {
+      const ledges = Array.from(document.querySelectorAll('[data-season-ledge]'), (el) => {
         const rect = el.getBoundingClientRect();
         const bins = Math.max(0, Math.floor((rect.width - EDGE_INSET * 2) / BIN));
         let pile = piles.get(el);

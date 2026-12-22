@@ -103,7 +103,7 @@ export default function FAQSection() {
             const answerId = `${componentId}-answer-${index}`;
 
             return (
-              <article key={item.question} data-snow-ledge className="brutalist-box bg-surface p-4 sm:p-6">
+              <article key={item.question} data-season-ledge className="brutalist-box bg-surface p-4 sm:p-6">
                 <button
                   id={questionId}
                   type="button"

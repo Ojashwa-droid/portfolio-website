@@ -5,7 +5,7 @@ export default function Hero() {
   return (
     <section
       id="top"
-      data-snow="dark"
+      data-season-surface="dark"
       className="hero-dots relative isolate overflow-hidden border-b border-white/15 bg-black text-white"
     >
       <div className="mx-auto max-w-[1440px] px-4 py-14 sm:px-8 sm:py-20 lg:px-14 lg:py-24">

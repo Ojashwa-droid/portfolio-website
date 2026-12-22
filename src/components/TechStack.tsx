@@ -25,7 +25,7 @@ export default function TechStack() {
 
         <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
           {STACK_CATEGORIES.map((group) => (
-            <div key={group.index} data-snow-ledge className="brutalist-box brutalist-interactive bg-surface p-5">
+            <div key={group.index} data-season-ledge className="brutalist-box brutalist-interactive bg-surface p-5">
               <div className="flex items-center justify-between border-b border-dashed border-line/20 pb-2.5">
                 <h3 className="font-sans text-base font-bold text-ink">{group.category}</h3>
                 <span className="font-mono text-xs font-semibold text-skyaccent">
