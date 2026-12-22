@@ -231,21 +231,6 @@ html.dark {
   image-rendering: pixelated;
 }
 
-.intro-subtitle {
-  margin: 0;
-  font-size: clamp(0.65rem, 2.7vw, 0.875rem);
-  letter-spacing: 0.04em;
-  opacity: 0;
-  text-align: center;
-  animation: intro-subtitle-in 150ms steps(3, end) 800ms forwards;
-}
-
-@keyframes intro-subtitle-in {
-  to {
-    opacity: 1;
-  }
-}
-
 /* Scroll-triggered reveal (.reveal -> .reveal-in) */
 .reveal {
   opacity: 0;
@@ -321,8 +306,7 @@ html.dark {
 
   .page-transition,
   .hero-rise,
-  .case-stage-in,
-  .intro-subtitle {
+  .case-stage-in {
     opacity: 1;
     animation: none;
     transform: none;

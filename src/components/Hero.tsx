@@ -40,6 +40,7 @@ export default function Hero() {
                   href={PROFILE.liveProjectUrl}
                   target="_blank"
                   rel="noopener noreferrer"
+                  data-season-ledge="pill"
                   className="btn-spring group inline-flex items-center justify-center gap-2 rounded-full bg-white px-6 py-3 font-sans text-sm font-semibold text-black hover:bg-zinc-100"
                 >
                   <span>View live project</span>
@@ -50,6 +51,7 @@ export default function Hero() {
                   download="Ojashwa_Tripathi_Resume.pdf"
                   target="_blank"
                   rel="noopener noreferrer"
+                  data-season-ledge="pill"
                   className="btn-spring inline-flex items-center justify-center gap-2 rounded-full border border-white/30 bg-white/10 px-6 py-3 font-sans text-sm font-semibold text-white hover:bg-white/15"
                 >
                   <FileDown className="h-4 w-4" aria-hidden="true" />
